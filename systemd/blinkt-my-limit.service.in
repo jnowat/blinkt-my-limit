@@ -1,0 +1,28 @@
+# Template for the blinkt-my-limit systemd service. install.sh fills in
+# the user and paths and copies the result to
+# /etc/systemd/system/blinkt-my-limit.service — edit settings in
+# blinkt-my-limit.env instead of editing that copy.
+
+[Unit]
+Description=blinkt-my-limit: Claude 5-hour usage bar on a Pimoroni Blinkt!
+Wants=network-online.target
+After=network-online.target
+# If it keeps dying (e.g. the install folder was deleted), give up after
+# 5 tries instead of logging every minute forever.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=__USER__
+SupplementaryGroups=gpio
+WorkingDirectory=__DIR__
+Environment=BML_CREDENTIALS_FILE=__CREDS__
+# Optional overrides (brightness, poll rate) — create this file to use them:
+EnvironmentFile=-__DIR__/blinkt-my-limit.env
+ExecStart=__DIR__/.venv/bin/python __DIR__/blinkt_my_limit.py run
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
