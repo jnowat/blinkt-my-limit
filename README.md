@@ -31,10 +31,19 @@ break until the window resets.
 
 - A Raspberry Pi (any model with a 40-pin header — Pi 5, 4, 3, Zero 2 W,
   Zero W all work) running **Raspberry Pi OS Bookworm or newer**, with
-  internet access.
+  internet access. A Pi Zero W (the original, single-core one — not the
+  Zero 2 W) needs the **32-bit** build of Raspberry Pi OS; every other
+  board here works with either 32- or 64-bit. Note the Zero W's 40-pin
+  header often isn't soldered on unless you bought the "WH" variant or
+  add one yourself — the Blinkt! needs it either way.
 - A Pimoroni Blinkt! pushed onto the GPIO pins. The Blinkt!'s **rounded
   corners** should match the Pi's corners (the LEDs face the USB ports).
 - A Claude **Pro or Max subscription** (that's what has the 5-hour limit).
+
+**No keyboard, mouse, or monitor for the Pi?** Skip straight to [Fully
+headless setup](provisioning/README.md) — it covers everything below
+(wifi, login, and connecting your Claude account) from your own
+computer, before the Pi is ever powered on.
 
 ## Install
 
@@ -142,6 +151,7 @@ its own).
 | "token refresh rejected" in check | The login was revoked (e.g. you logged out everywhere). Redo [Connect your Claude account](#connect-your-claude-account). |
 | Want to see what the service is doing | `journalctl -u blinkt-my-limit -n 30` |
 | Bar seems stuck | The data source rate-limits; the service keeps the last good bar and retries with backoff. Give it a few minutes, then check the logs. |
+| Set up with [Fully headless setup](provisioning/README.md) and nothing's happening | Put the SD card back in your computer and read `/boot/firmware/blinkt-my-limit-firstrun.log` — it records every step of the first-boot process, including why it stopped. |
 
 ## Updating
 
